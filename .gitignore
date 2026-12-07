@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+/.idea/*
+!/.idea/runConfigurations
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files (commit only .env.example)
+.env
+.env*.local
+
+# local uploads (Cloudinary in deployed environments)
+/media
+
+# reference capture: downloaded images/fonts (regenerate with `pnpm reference:crawl`)
+/reference/assets/
+
+# netlify
+.netlify
