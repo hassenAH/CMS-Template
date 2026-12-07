@@ -1,0 +1,277 @@
+/*
+ * Global styles. Every value here reads a design-token CSS variable (--q-…) that the root layout
+ * injects from src/config/design-tokens.ts (+ CMS overrides). Change a token and everything follows.
+ */
+@import 'tailwindcss';
+/* The style guide builds type-* class names dynamically; keep them all in the build. */
+@source inline('type-{display-xl,display-l,display-m,display-s,display-xs,title-l,title-m,title-s,lead,body-l,body,body-s,caption,link,input,label,eyebrow,logo,menu,watermark}');
+
+/* ── Tailwind theme → token variables ─────────────────────────────────────────────────────────── */
+@theme inline {
+  /* Only token colours exist; Tailwind's default palette is removed on purpose. */
+  --color-*: initial;
+  --color-accent: var(--q-color-accent);
+  --color-accent-contrast: var(--q-color-accent-contrast);
+  --color-background: var(--q-color-background);
+  --color-surface: var(--q-color-surface);
+  --color-fog: var(--q-color-fog);
+  --color-steel: var(--q-color-steel);
+  --color-text: var(--q-color-text);
+  --color-body: var(--q-color-text-body);
+  --color-muted: var(--q-color-text-muted);
+  --color-subtle: var(--q-color-text-subtle);
+  --color-inverse: var(--q-color-text-inverse);
+  --color-inverse-muted: var(--q-color-text-inverse-muted);
+  --color-line: var(--q-color-line);
+  --color-line-inverse: var(--q-color-line-inverse);
+  --color-overlay: var(--q-color-overlay);
+
+  --font-sans: var(--q-font-sans);
+
+  --spacing: var(--q-space-unit);
+
+  --radius-*: initial;
+  --radius-sm: var(--q-radius-sm);
+  --radius-md: var(--q-radius-md);
+  --radius-lg: var(--q-radius-lg);
+  --radius-pill: var(--q-radius-pill);
+
+  --shadow-card: var(--q-shadow-card);
+
+  --ease-out: var(--q-ease-out);
+  --ease-in-out: var(--q-ease-in-out);
+  --default-transition-duration: var(--q-duration-base);
+  --default-transition-timing-function: var(--q-ease-out);
+
+  --container-site: var(--q-container-max);
+}
+
+/* Breakpoints mirror designTokens.breakpoint (media queries can't read variables). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+}
+
+/* ── Typography utilities: one per designTokens.type entry (kept in sync by a unit test) ──────── */
+@utility type-display-xl {
+  font-size: var(--q-type-display-xl-size);
+  line-height: var(--q-type-display-xl-lh);
+  letter-spacing: var(--q-type-display-xl-ls);
+  font-weight: var(--q-type-display-xl-weight);
+  text-transform: var(--q-type-display-xl-transform);
+}
+@utility type-display-l {
+  font-size: var(--q-type-display-l-size);
+  line-height: var(--q-type-display-l-lh);
+  letter-spacing: var(--q-type-display-l-ls);
+  font-weight: var(--q-type-display-l-weight);
+  text-transform: var(--q-type-display-l-transform);
+}
+@utility type-display-m {
+  font-size: var(--q-type-display-m-size);
+  line-height: var(--q-type-display-m-lh);
+  letter-spacing: var(--q-type-display-m-ls);
+  font-weight: var(--q-type-display-m-weight);
+  text-transform: var(--q-type-display-m-transform);
+}
+@utility type-display-s {
+  font-size: var(--q-type-display-s-size);
+  line-height: var(--q-type-display-s-lh);
+  letter-spacing: var(--q-type-display-s-ls);
+  font-weight: var(--q-type-display-s-weight);
+  text-transform: var(--q-type-display-s-transform);
+}
+@utility type-display-xs {
+  font-size: var(--q-type-display-xs-size);
+  line-height: var(--q-type-display-xs-lh);
+  letter-spacing: var(--q-type-display-xs-ls);
+  font-weight: var(--q-type-display-xs-weight);
+  text-transform: var(--q-type-display-xs-transform);
+}
+@utility type-title-l {
+  font-size: var(--q-type-title-l-size);
+  line-height: var(--q-type-title-l-lh);
+  letter-spacing: var(--q-type-title-l-ls);
+  font-weight: var(--q-type-title-l-weight);
+  text-transform: var(--q-type-title-l-transform);
+}
+@utility type-title-m {
+  font-size: var(--q-type-title-m-size);
+  line-height: var(--q-type-title-m-lh);
+  letter-spacing: var(--q-type-title-m-ls);
+  font-weight: var(--q-type-title-m-weight);
+  text-transform: var(--q-type-title-m-transform);
+}
+@utility type-title-s {
+  font-size: var(--q-type-title-s-size);
+  line-height: var(--q-type-title-s-lh);
+  letter-spacing: var(--q-type-title-s-ls);
+  font-weight: var(--q-type-title-s-weight);
+  text-transform: var(--q-type-title-s-transform);
+}
+@utility type-lead {
+  font-size: var(--q-type-lead-size);
+  line-height: var(--q-type-lead-lh);
+  letter-spacing: var(--q-type-lead-ls);
+  font-weight: var(--q-type-lead-weight);
+  text-transform: var(--q-type-lead-transform);
+}
+@utility type-body-l {
+  font-size: var(--q-type-body-l-size);
+  line-height: var(--q-type-body-l-lh);
+  letter-spacing: var(--q-type-body-l-ls);
+  font-weight: var(--q-type-body-l-weight);
+  text-transform: var(--q-type-body-l-transform);
+}
+@utility type-body {
+  font-size: var(--q-type-body-size);
+  line-height: var(--q-type-body-lh);
+  letter-spacing: var(--q-type-body-ls);
+  font-weight: var(--q-type-body-weight);
+  text-transform: var(--q-type-body-transform);
+}
+@utility type-body-s {
+  font-size: var(--q-type-body-s-size);
+  line-height: var(--q-type-body-s-lh);
+  letter-spacing: var(--q-type-body-s-ls);
+  font-weight: var(--q-type-body-s-weight);
+  text-transform: var(--q-type-body-s-transform);
+}
+@utility type-caption {
+  font-size: var(--q-type-caption-size);
+  line-height: var(--q-type-caption-lh);
+  letter-spacing: var(--q-type-caption-ls);
+  font-weight: var(--q-type-caption-weight);
+  text-transform: var(--q-type-caption-transform);
+}
+@utility type-link {
+  font-size: var(--q-type-link-size);
+  line-height: var(--q-type-link-lh);
+  letter-spacing: var(--q-type-link-ls);
+  font-weight: var(--q-type-link-weight);
+  text-transform: var(--q-type-link-transform);
+}
+@utility type-input {
+  font-size: var(--q-type-input-size);
+  line-height: var(--q-type-input-lh);
+  letter-spacing: var(--q-type-input-ls);
+  font-weight: var(--q-type-input-weight);
+  text-transform: var(--q-type-input-transform);
+}
+@utility type-label {
+  font-size: var(--q-type-label-size);
+  line-height: var(--q-type-label-lh);
+  letter-spacing: var(--q-type-label-ls);
+  font-weight: var(--q-type-label-weight);
+  text-transform: var(--q-type-label-transform);
+}
+@utility type-eyebrow {
+  font-size: var(--q-type-eyebrow-size);
+  line-height: var(--q-type-eyebrow-lh);
+  letter-spacing: var(--q-type-eyebrow-ls);
+  font-weight: var(--q-type-eyebrow-weight);
+  text-transform: var(--q-type-eyebrow-transform);
+}
+@utility type-logo {
+  font-size: var(--q-type-logo-size);
+  line-height: var(--q-type-logo-lh);
+  letter-spacing: var(--q-type-logo-ls);
+  font-weight: var(--q-type-logo-weight);
+  text-transform: var(--q-type-logo-transform);
+}
+@utility type-menu {
+  font-size: var(--q-type-menu-size);
+  line-height: var(--q-type-menu-lh);
+  letter-spacing: var(--q-type-menu-ls);
+  font-weight: var(--q-type-menu-weight);
+  text-transform: var(--q-type-menu-transform);
+}
+@utility type-watermark {
+  font-size: var(--q-type-watermark-size);
+  line-height: var(--q-type-watermark-lh);
+  letter-spacing: var(--q-type-watermark-ls);
+  font-weight: var(--q-type-watermark-weight);
+  text-transform: var(--q-type-watermark-transform);
+}
+
+/* ── Layout utilities ──────────────────────────────────────────────────────────────────────────── */
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--q-container-max) + 2 * var(--q-container-gutter));
+  margin-inline: auto;
+  padding-inline: var(--q-container-gutter);
+}
+@utility section-py {
+  padding-block: var(--q-section-py);
+}
+
+/* 20px square checkbox, navy 25% fill; the tick uses currentColor (set the text colour per tone). */
+@utility checkbox-tick {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 0;
+  background: var(--q-color-line);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--q-duration-fast) var(--q-ease-out);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8l2.5 2.5L12 5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  &:checked::before {
+    opacity: 1;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--q-color-background);
+    color: var(--q-color-text);
+    font-family: var(--q-font-sans);
+    font-size: var(--q-type-body-size);
+    line-height: var(--q-type-body-lh);
+    font-weight: var(--q-type-body-weight);
+  }
+  ::selection {
+    background: var(--q-color-accent);
+    color: var(--q-color-accent-contrast);
+  }
+  :focus-visible {
+    outline: 2px solid var(--q-color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────────────────────────────── */
+@keyframes q-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
