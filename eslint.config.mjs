@@ -24,6 +24,23 @@ const eslintConfig = [
     },
   },
   {
+    // Colours come from design tokens only (src/config/design-tokens.ts → --q-* variables).
+    files: ['src/components/**/*.{ts,tsx}', 'src/app/(site)/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[value=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]',
+          message: 'No colour literals in components: use a token class (bg-accent, text-muted…).',
+        },
+        {
+          selector: 'TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]',
+          message: 'No colour literals in components: use a token class (bg-accent, text-muted…).',
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       '.next/',
       'node_modules/',
